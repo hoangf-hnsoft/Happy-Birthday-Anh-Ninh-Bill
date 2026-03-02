@@ -1,0 +1,79 @@
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+.screen {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    background: red;
+    color: white;
+}
+
+/* Bom */
+#bomb {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 80px;
+    display: none;
+}
+
+/* Hiệu ứng rơi */
+.fall {
+    animation: fallDown 1.5s linear forwards;
+}
+
+@keyframes fallDown {
+    to {
+        top: 60%;
+    }
+}
+
+/* Flash trắng */
+#flash {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Rung màn hình */
+.shake {
+    animation: shakeScreen 0.4s;
+}
+
+@keyframes shakeScreen {
+    0% { transform: translate(0); }
+    25% { transform: translate(-10px, 10px); }
+    50% { transform: translate(10px, -10px); }
+    75% { transform: translate(-10px, -10px); }
+    100% { transform: translate(0); }
+}
+
+.message {
+    font-size: 24px;
+    margin-top: 20px;
+}
